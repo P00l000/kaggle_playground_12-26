@@ -14,9 +14,9 @@ ON_KAGGLE = os.path.exists("/kaggle/working")
 DATASET_NAME = "kaggle-playground-12-26-perso/data"
 
 if ON_KAGGLE:
-    from kaggle_secrets import UserSecretsClient
+    # from kaggle_secrets import UserSecretsClient
     EXPORT_DIR = "/kaggle/working"
-    os.environ["TABPFN_TOKEN"] = UserSecretsClient().get_secret("TABPFN_TOKEN")
+    # os.environ["TABPFN_TOKEN"] = UserSecretsClient().get_secret("TABPFN_TOKEN")
     DATA_DIR = f"/kaggle/input/{DATASET_NAME}"
 else:
     from utils.env import TABPFN_TOKEN 

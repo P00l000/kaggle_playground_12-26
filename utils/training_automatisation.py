@@ -32,16 +32,16 @@ def run_experiment(name, spec_model, X_train, y_train, X_test, test_df,
     model = spec_model["model"]
     param_grid = spec_model.get("param_grid")
 
-    tabpfn_config = spec_model.get("tabpfn")
+    # tabpfn_config = spec_model.get("tabpfn")
 
-    if tabpfn_config:
+    # if tabpfn_config:
         
-        max_features = tabpfn_config.get("max_features", 500)
-        if X_train.shape[1] > max_features:
-            variances = X_train.var(numeric_only=True)
-            retained_columns = variances.nlargest(max_features).index
-            X_train = X_train.loc[:, retained_columns]
-            X_test = X_test.loc[:, retained_columns]
+    #     max_features = tabpfn_config.get("max_features", 500)
+    #     if X_train.shape[1] > max_features:
+    #         variances = X_train.var(numeric_only=True)
+    #         retained_columns = variances.nlargest(max_features).index
+    #         X_train = X_train.loc[:, retained_columns]
+    #         X_test = X_test.loc[:, retained_columns]
         
     
     if param_grid:
@@ -83,8 +83,7 @@ def run_experiment(name, spec_model, X_train, y_train, X_test, test_df,
     joblib.dump(final_model, weights_path)
 
     # predict on the test set
-    chunk_size = tabpfn_config.get("predict_chunk_size", 100_000) \
-    if tabpfn_config else len(X_test)
+    chunk_size = len(X_test)
 
     classes = getattr(final_model, "classes_", None)
     if classes is None and hasattr(final_model, "named_steps"):
