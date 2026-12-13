@@ -41,14 +41,3 @@ subprocess.run([
 ], env=env, check=True)
 
 
-from pathlib import Path
-
-def find_data_dir():
-    for p in Path("/kaggle/input").rglob("train.csv"):
-        return p.parent
-    raise FileNotFoundError(
-        "train.csv not found under /kaggle/input. Contents: "
-        + str([str(x) for x in Path("/kaggle/input").glob("*")])
-    )
-
-DATA_DIR = find_data_dir()
