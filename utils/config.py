@@ -11,7 +11,7 @@ from pathlib import Path
 import os
 
 ON_KAGGLE = os.path.exists("/kaggle/working")
-DATASET_NAME = "kaggle-playground-12-26-perso/data"
+DATASET_NAME = "kaggle-playground-12-26-perso"
 
 if ON_KAGGLE:
     # from kaggle_secrets import UserSecretsClient
