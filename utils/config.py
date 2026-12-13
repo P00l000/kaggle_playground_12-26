@@ -7,7 +7,7 @@ kaggle kernels push -p ./kaggle_launcher
 kaggle kernels status "p00l000/kaggle-playground-12-26"
 kaggle kernels output "p00l000/kaggle-playground-12-26" -p ./results
 """
-
+from pathlib import Path
 import os
 
 ON_KAGGLE = os.path.exists("/kaggle/working")
@@ -15,13 +15,13 @@ DATASET_NAME = "kaggle-playground-12-26-perso/data"
 
 if ON_KAGGLE:
     # from kaggle_secrets import UserSecretsClient
-    EXPORT_DIR = "/kaggle/working"
+    EXPORT_DIR = Path("/kaggle/working")
     # os.environ["TABPFN_TOKEN"] = UserSecretsClient().get_secret("TABPFN_TOKEN")
-    DATA_DIR = f"/kaggle/input/{DATASET_NAME}"
+    DATA_DIR = Path(f"/kaggle/input/{DATASET_NAME}")
 else:
     from utils.env import TABPFN_TOKEN 
-    EXPORT_DIR = "/home/paul/pers/kaggle.playground.12.26/export"
-    DATA_DIR = "/home/paul/pers/kaggle.playground.12.26/data"
+    EXPORT_DIR = Path("/home/paul/pers/kaggle.playground.12.26/export")
+    DATA_DIR = Path("/home/paul/pers/kaggle.playground.12.26/data")
     os.environ["TABPFN_TOKEN"] = TABPFN_TOKEN
 EXPORT_DIR = os.path.abspath(EXPORT_DIR)
 os.makedirs(EXPORT_DIR, exist_ok=True)
